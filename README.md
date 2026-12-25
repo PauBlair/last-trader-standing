@@ -79,6 +79,11 @@ muốn đúng bản gốc một lệnh), mỗi lệnh giá trị 20% equity, d�
 ngày. Trên dữ liệu 2005–2026, bản 4 lệnh đánh 443 lệnh so với 267 lệnh
 của bản gốc, lãi +40,88% so với +19,69%, drawdown 9,22% so với 6,49%.
 
+Ngoài ra có `mt5/T5_Continuous_EA.mq5`: bản luôn có lệnh, giữ 4 vị thế
+mỗi lúc (khoảng 80% equity), xếp hạng 8 mã mỗi ngày theo độ giảm so với
+SMA20 (mã trên SMA200 xếp trước) và lấp ngay chỗ trống khi lệnh đóng hoặc
+chạm dừng lỗ. Đây là bản thử nghiệm demo, không phải luật T5 đã kiểm chứng.
+
 1. Trong MT5, mở **File → Open Data Folder**, chép file `.mq5` vào
    `MQL5/Experts/`.
 2. Mở file bằng MetaEditor và bấm **Compile** (F7).
