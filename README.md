@@ -23,6 +23,7 @@ lỗ khi chi phí tăng gấp ba, hoặc nếu gãy ở giai đoạn holdout ch�
 - `run-20261225/` — code lấy dữ liệu, engine backtest, tín hiệu của sáu ghế,
   biên bản kiểm toán, sổ giao dịch và đường vốn.
 - `walkforward-t5/` — code walk-forward và kết quả từng cửa sổ.
+- `mt5/` — Expert Advisor MQL5 của ghế T5 để chạy demo trên MetaTrader 5.
 
 Dữ liệu giá thô không nằm trong repo; chạy `fetch_data.py` /
 `fetch_long.py` để lấy lại từ Yahoo Finance chart API. Giá là OHLC điều
@@ -67,6 +68,22 @@ chạy ở ngày khác sẽ cho cửa sổ khác run gốc và tín hiệu có s
 `signals/` có thể không còn khớp; engine sẽ báo lỗi lệch tín hiệu thay vì
 âm thầm cho kết quả sai. Muốn chạy một cuộc thi mới hoàn toàn, dùng bản
 prompt trong `prompt/` với trợ lý AI của bạn.
+
+## Chạy demo trên MT5
+
+`mt5/T5_MeanReversion_EA.mq5` là EA của ghế T5: mỗi ngày mới, nó quét
+8 mã trên khung D1 theo đúng luật đã khóa, mua mã đạt điều kiện sâu nhất
+với giá trị lệnh bằng 20% equity, dừng lỗ cố định −4%, đóng lệnh ở mở cửa
+phiên thứ sáu, không vào lại trong ngày vừa đóng lệnh.
+
+1. Trong MT5, mở **File → Open Data Folder**, chép file `.mq5` vào
+   `MQL5/Experts/`.
+2. Mở file bằng MetaEditor và bấm **Compile** (F7).
+3. Kéo EA lên một biểu đồ bất kỳ, bật **Algo Trading**, và trong tab
+   Inputs sửa `InpSymbols` cho khớp tên mã của broker (ví dụ `SPY.US`
+   nếu broker dùng hậu tố). EA cần đủ 200 nến D1 cho mỗi mã.
+4. Chỉ chạy tài khoản demo. Tên mã, múi giờ nến D1 của server, spread và
+   phí của broker đều khác dữ liệu backtest, nên kết quả demo sẽ lệch.
 
 ## Lưu ý
 
