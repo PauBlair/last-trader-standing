@@ -307,7 +307,7 @@ void OnTick()
    ManagePositions();
 
    bool slotsOpen = CountOurPositions() < InpMaxPositions;
-   bool throttleOk = (TimeCurrent() - g_lastFillAttempt >= 3600);
+   bool throttleOk = (TimeCurrent() - g_lastFillAttempt >= 300);
    if(newDay || (slotsOpen && throttleOk))
      {
       g_lastFillAttempt = TimeCurrent();
