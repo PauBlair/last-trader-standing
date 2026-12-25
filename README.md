@@ -72,9 +72,12 @@ prompt trong `prompt/` với trợ lý AI của bạn.
 ## Chạy demo trên MT5
 
 `mt5/T5_MeanReversion_EA.mq5` là EA của ghế T5: mỗi ngày mới, nó quét
-8 mã trên khung D1 theo đúng luật đã khóa, mua mã đạt điều kiện sâu nhất
-với giá trị lệnh bằng 20% equity, dừng lỗ cố định −4%, đóng lệnh ở mở cửa
-phiên thứ sáu, không vào lại trong ngày vừa đóng lệnh.
+8 mã trên khung D1 theo đúng luật đã khóa và mua các mã đạt điều kiện theo
+thứ tự giảm sâu nhất, tối đa 4 lệnh cùng lúc (`InpMaxPositions`, đặt 1 nếu
+muốn đúng bản gốc một lệnh), mỗi lệnh giá trị 20% equity, dừng lỗ cố định
+−4%, đóng lệnh ở mở cửa phiên thứ sáu, không vào lại mã vừa đóng trong
+ngày. Trên dữ liệu 2005–2026, bản 4 lệnh đánh 443 lệnh so với 267 lệnh
+của bản gốc, lãi +40,88% so với +19,69%, drawdown 9,22% so với 6,49%.
 
 1. Trong MT5, mở **File → Open Data Folder**, chép file `.mq5` vào
    `MQL5/Experts/`.
