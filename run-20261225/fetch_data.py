@@ -5,6 +5,7 @@ import pandas as pd
 
 BASE = Path(__file__).parent
 SYMBOLS = ["SPY","QQQ","IWM","DIA","EFA","TLT","GLD","XLE"]
+(BASE/"data").mkdir(exist_ok=True)
 frames = {}
 meta = {}
 for sym in SYMBOLS:

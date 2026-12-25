@@ -85,5 +85,4 @@ lines.append('- Dữ liệu: 9.600 dòng giá, đủ 8 mã × 1.200 phiên, khô
 lines.append('- Sổ giao dịch, đường vốn, file tín hiệu, xác nhận ghế và biên bản kiểm toán nằm trong thư mục chạy `run-20261225`.')
 out='\n'.join(lines)+'\n'
 (B/'REPORT.md').write_text(out)
-Path.home().joinpath('workspace/your_files/last-trader-standing-report.md').write_text(out)
 print(out)

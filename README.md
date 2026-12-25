@@ -28,6 +28,46 @@ Dữ liệu giá thô không nằm trong repo; chạy `fetch_data.py` /
 `fetch_long.py` để lấy lại từ Yahoo Finance chart API. Giá là OHLC điều
 chỉnh chia tách, không tái đầu tư cổ tức.
 
+## Cách chạy
+
+Cần Python 3.10+ và pandas:
+
+```bash
+git clone https://github.com/PauBlair/last-trader-standing.git
+cd last-trader-standing
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Chạy lại cuộc thi sáu ghế (lấy 1.200 phiên gần nhất, vòng loại rồi holdout
+cho hai ghế sống sót của run gốc; kết quả ghi vào `run-20261225/results/`,
+báo cáo ở `run-20261225/REPORT.md`):
+
+```bash
+cd run-20261225
+python3 fetch_data.py
+python3 engine.py qual
+python3 engine.py final T2,T5
+python3 make_report.py
+cd ..
+```
+
+Chạy walk-forward của T5 từ 2005 đến nay (kết quả ở
+`walkforward-t5/results/`, báo cáo ở `walkforward-t5/REPORT.md`):
+
+```bash
+cd walkforward-t5
+python3 fetch_long.py
+python3 walkforward.py
+python3 make_report.py
+```
+
+Lưu ý: `fetch_data.py` lấy 1.200 phiên gần nhất tại thời điểm chạy, nên
+chạy ở ngày khác sẽ cho cửa sổ khác run gốc và tín hiệu có sẵn trong
+`signals/` có thể không còn khớp; engine sẽ báo lỗi lệch tín hiệu thay vì
+âm thầm cho kết quả sai. Muốn chạy một cuộc thi mới hoàn toàn, dùng bản
+prompt trong `prompt/` với trợ lý AI của bạn.
+
 ## Lưu ý
 
 Nghiên cứu giả lập, không phải khuyến nghị đầu tư. Không có giao dịch thật,

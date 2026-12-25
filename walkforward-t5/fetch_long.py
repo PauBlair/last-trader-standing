@@ -5,6 +5,7 @@ import pandas as pd
 
 BASE=Path(__file__).parent
 SYMBOLS=["SPY","QQQ","IWM","DIA","EFA","TLT","GLD","XLE"]
+(BASE/"data").mkdir(exist_ok=True)
 frames={}
 for sym in SYMBOLS:
     url=f"https://query1.finance.yahoo.com/v8/finance/chart/{sym}?" + urllib.parse.urlencode(

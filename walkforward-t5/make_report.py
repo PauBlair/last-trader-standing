@@ -65,5 +65,4 @@ L.append('- Không có giai đoạn huấn luyện tham số vì luật đã kh�
 L.append('- Nghiên cứu giả lập, không phải khuyến nghị đầu tư.')
 out='\n'.join(L)+'\n'
 (B/'REPORT.md').write_text(out)
-Path.home().joinpath('workspace/your_files/t5-walkforward-report.md').write_text(out)
 print(out)
